@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pricing Table - Block
  * Description: Display product prices as a table
- * Version: 2.1.5
+ * Version: 2.1.6
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -19,7 +19,7 @@ if ( function_exists( 'bptb_fs' ) ) {
   bptb_fs()->set_basename( true, __FILE__ );
 } else {
 	// Define Constant
-	define( 'BPTB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.1.5' );
+	define( 'BPTB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.1.6' );
 	define( 'BPTB_DIR_URL', plugin_dir_url(__FILE__));
 	define( 'BPTB_DIR_PATH', plugin_dir_path(__FILE__));
 
@@ -66,6 +66,8 @@ if ( function_exists( 'bptb_fs' ) ) {
 	    require_once BPTB_DIR_PATH . 'includes/admin/ShortCode.php';
 	
 		require_once BPTB_DIR_PATH . 'includes/admin/AdminMenu.php';
+
+		require_once BPTB_DIR_PATH . 'includes/class-bptb-promo-banner.php';
 	
 
 	if(!class_exists("BPTBPlugin")) {
@@ -90,4 +92,26 @@ if ( function_exists( 'bptb_fs' ) ) {
 		}
 		new BPTBPlugin();
 	}
+
+	function bptbPluginActionLinks( $links, $file ) {
+		if ( plugin_basename( __FILE__ ) === $file ) {
+			$goProLink = 'https://bplugins.com/products/b-pricing-table/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+
+			$linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
+				? __( 'Upgrade to Pro', 'b-pricing-table' )
+				: __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'b-pricing-table' );
+
+			$links['help-and-demos'] = sprintf(
+				'<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+				esc_url( $goProLink ),
+				'color:#d63638;font-weight:bold;',
+				$linkText
+			);
+		}
+
+		return $links;
+	}
+
+	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'bptbPluginActionLinks', 10, 2 );
+
 }
