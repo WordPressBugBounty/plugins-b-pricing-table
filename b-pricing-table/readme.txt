@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, pricing table, price list, gutenberg-blocks, product pricing
 Requires at least: 6.5+
 Tested up to: 7.1
-Stable tag: 2.1.6
+Stable tag: 2.1.7
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html 
@@ -197,6 +197,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.1.7 - 02 December 2026 =
+* New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
 
 = 2.1.6 - 18 November 2026 =
 * New: Added Black Friday promotional banner and upgrade link.
